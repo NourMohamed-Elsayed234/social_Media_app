@@ -1,0 +1,73 @@
+[{
+  "_id": {
+    "$oid": "6b016fbafbaa0cc73a94771d"
+  },
+  "name": "nour",
+  "email": "nourMohamed@gmail.com",
+  "password": "5878456",
+  "isVarified": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b0484867d095f1a77848fdf"
+  },
+  "name": "test",
+  "email": "test@gmail.com",
+  "password": "$2b$10$5cXVR8C5HAqqfR3aj/hcW.aGoSlNA4UP5bGM9cwbnOm5QaEcMV6RK",
+  "isVarified": true,
+  "phone": 1235543674,
+  "age": 22,
+  "role": 0,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b05705c3d1fc2a189adbe62"
+  },
+  "name": "nona mohamed",
+  "email": "nour.mohamed.962004@gmail.com",
+  "password": "$2b$10$hNo2Onr259nnCHaXk6/RsuVhKYygO3YYachOM1C4HXnZFLT544eIm",
+  "isVarified": true,
+  "phone": 1235543674,
+  "age": 22,
+  "role": 0,
+  "__v": 0,
+  "avatar": "https://share.google/WyZOjiznkSSjl0PBm",
+  "bio": "iam backend devolber",
+  "following": []
+},
+{
+  "_id": {
+    "$oid": "6b058ef6a752bd6adf59eccc"
+  },
+  "name": "sara",
+  "email": "saraMohamed@gmail.com",
+  "password": "$2b$10$yy1oTYnOGkiD3mEzzdLqkeYEBp7IX0faKrIINdQQ0Ic.eStfMdi7C",
+  "isVarified": true,
+  "phone": 1235543674,
+  "age": 22,
+  "role": 0,
+  "bio": "",
+  "avatar": "",
+  "followers": [],
+  "following": [],
+  "__v": 0,
+  "isPrivate": true
+},
+{
+  "_id": {
+    "$oid": "6b0706eea7d9737adacee2ba"
+  },
+  "name": "Nour Mohamed",
+  "email": "nourmoham123@gmail.com",
+  "isVarified": true,
+  "role": 0,
+  "bio": "",
+  "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLBRxAmkZxoxF1U_Kxa4eFuosTMsDlE9r8BJOzdJWqR74TQpGSW=s96-c",
+  "followers": [],
+  "following": [],
+  "isPrivate": false,
+  "provider": "1",
+  "__v": 0
+}]

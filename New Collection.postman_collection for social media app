@@ -1,0 +1,1627 @@
+{
+  "info": {
+    "_postman_id": "d71923d0-01d0-457b-a3f7-a477d7f677be",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44404019",
+    "_collection_link": "https://go.postman.co/collection/44404019-d71923d0-01d0-457b-a3f7-a477d7f677be?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth api",
+      "item": [
+        {
+          "name": "sighup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"nour\",\r\n    \"email\":\"nour.mohamed.962004@gmail.com\",\r\n    \"password\":\"12345678Nour\",\r\n    \"confirmPassword\":\"12345678Nour\",\r\n    \"age\":22,\r\n    \"phone\":\"01235543674\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/sighUp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "sighUp"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "sighup",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"nour\",\r\n    \"email\":\"nour.mohamed.962004@gmail.com\",\r\n    \"password\":\"12345678Nour\",\r\n    \"confirmPassword\":\"12345678Nour\",\r\n    \"age\":22,\r\n    \"phone\":\"01235543674\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/auth/sighUp",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "sighUp"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "266"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"10a-fwnO9gGcS2z3wKWK90+RQgjG95E\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 23 Nov 2026 20:15:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"sighUP succssfully\",\n  \"data\": {\n    \"name\": \"nour\",\n    \"email\": \"nour.mohamed.962004@gmail.com\",\n    \"password\": \"$2b$10$mhB7BQnRPbQYJ/adLSg9Luo3JMCCW41vSajM2G7TIpHVCv7tRj6b6\",\n    \"isVarified\": false,\n    \"phone\": 1235543674,\n    \"age\": 22,\n    \"role\": 0,\n    \"_id\": \"6b049ecd478859d1967b7a96\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"nour.mohamed.962004@gmail.com\",\r\n    \"password\":\"12345678Nour\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"nour.mohamed.962004@gmail.com\",\r\n    \"password\":\"12345678Nour\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "487"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e7-owxAGRIiZ6/SMl9h1ucpL9E5zMM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 23 Nov 2026 23:29:41 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"login succssfully\",\n  \"data\": {\n    \"message\": \"user login succssfully\",\n    \"accesstoken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDQ5ZWNkNDc4ODU5ZDE5NjdiN2E5NiIsImlhdCI6MTc5NTQ3NjU4MSwiZXhwIjoxNzk1NDc4MzgxLCJhdWQiOiJ1c2VyIn0.1lAr2BlMMtYJYoNDkCToMZtOo6SwOyrjhb6GNtwmvZg\",\n    \"refereshtoken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDQ5ZWNkNDc4ODU5ZDE5NjdiN2E5NiIsImlhdCI6MTc5NTQ3NjU4MSwiZXhwIjoxODI3MDM0MTgxLCJhdWQiOiJ1c2VyIn0.J-Hbu8I1zmklWH-bXCHDCsa2hCHSQBFohdUVEtmdTE8\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "get user by id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDRjY2FhOWVjZGUzNjVlODljNTAzYyIsImlhdCI6MTc5NTQ3NzA5NywiZXhwIjoxNzk1NDc4ODk3LCJhdWQiOiJ1c2VyIn0.VU8q2FIr8NJGCKvh_bzgYahsozLKQvZGTggQV_7myRA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/auth/get-user-by-id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "get-user-by-id"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get user by id",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/auth/get-user-by-id",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "get-user-by-id"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "251"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"fb-EUl13+TP1EpSN9lRCNIPphbcS2g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 23 Nov 2026 23:37:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": {\n    \"_id\": \"6b04ccaa9ecde365e89c503c\",\n    \"name\": \"nour\",\n    \"email\": \"nour.mohamed.962004@gmail.com\",\n    \"password\": \"$2b$10$9spRvJUygV2JlzTUWJB5DeJSth.POuN4ACG6dDGhFGgtiP9.ZCZCC\",\n    \"isVarified\": true,\n    \"phone\": 1235543674,\n    \"age\": 22,\n    \"role\": 0,\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "get user by id",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/auth/get-user-by-id",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "get-user-by-id"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "348"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"15c-VkiQz28FDp0dbp6JE1A7Gu0aWv0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 23 Nov 2026 23:47:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Token is revoked or expired. Please sign in again.\",\n  \"stack\": \"BadRequestException: Token is revoked or expired. Please sign in again.\\n    at auth (C:\\\\Users\\\\hp\\\\OneDrive\\\\Desktop\\\\social midia app\\\\dist\\\\common\\\\middleware\\\\middleware.auth.js:29:27)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "varifei account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genrate new acess token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"refereshtoken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDQ5ZWNkNDc4ODU5ZDE5NjdiN2E5NiIsImlhdCI6MTc5NTQ3Mzg2MCwiZXhwIjoxODI3MDMxNDYwLCJhdWQiOiJ1c2VyIn0.3pWE6_npC6gHAxl92gyuk29jOyk25wizdI559nET8T8\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/gnreate-new-access-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "gnreate-new-access-token"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "genrate new acess token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \"refereshtoken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDQ5ZWNkNDc4ODU5ZDE5NjdiN2E5NiIsImlhdCI6MTc5NTQ3Mzg2MCwiZXhwIjoxODI3MDMxNDYwLCJhdWQiOiJ1c2VyIn0.3pWE6_npC6gHAxl92gyuk29jOyk25wizdI559nET8T8\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/auth/gnreate-new-access-token",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "gnreate-new-access-token"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "228"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"e4-KFXrCPzYAxXDbtVWWTK8y9Ve924\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 23 Nov 2026 22:44:43 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"new access token\",\n  \"data\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDQ5ZWNkNDc4ODU5ZDE5NjdiN2E5NiIsImlhdCI6MTc5NTQ3Mzg4MywiZXhwIjoxNzk1NDc1NjgzLCJhdWQiOiJ1c2VyIn0.FItjbJIsFssUe08_6RZtbb3z4h1EdyphL9E-Sk3begw\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "log out",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "forget password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU3MDVjM2QxZmMyYTE4OWFkYmU2MiIsImlhdCI6MTc5NTUxODYzNCwiZXhwIjoxNzk1NTIwNDM0LCJhdWQiOiJ1c2VyIn0.v06_3Fn9ynOCY4QUNZakmJiuPRag3bVIPj8TlgGVST8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"email\":\"nour.mohamed.962004@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/forget-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "forget-password"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "forget password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \"email\":\"nour.mohamed.962004@gmail.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/auth/forget-password",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "forget-password"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "74"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4a-7Iha2+94BaZNQdKpW7+FEVkB95A\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 11:13:26 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"otp send your email\",\n  \"data\": {\n    \"message\": \"otp send your email\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "reset password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU3MDVjM2QxZmMyYTE4OWFkYmU2MiIsImlhdCI6MTc5NTUxODYzNCwiZXhwIjoxNzk1NTIwNDM0LCJhdWQiOiJ1c2VyIn0.v06_3Fn9ynOCY4QUNZakmJiuPRag3bVIPj8TlgGVST8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"nour.mohamed.962004@gmail.com\",\r\n    \"otp\":\"234424\",\r\n   \"newpassword\":\"987654321Nono\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "reset password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"nour.mohamed.962004@gmail.com\",\r\n    \"otp\":\"234424\",\r\n   \"newpassword\":\"987654321Nono\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/auth/reset-password",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "auth",
+                    "reset-password"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "90"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5a-rUvWizFTprnZ4dn+swHhruvqRd0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 11:17:05 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Password reset successfully\",\n  \"data\": {\n    \"message\": \"Password reset successfully\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "user Api",
+      "item": [
+        {
+          "name": "get profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU3MDVjM2QxZmMyYTE4OWFkYmU2MiIsImlhdCI6MTc5NTUyMTc4NiwiZXhwIjoxNzk1NTIzNTg2LCJhdWQiOiJ1c2VyIn0.hn64VLrgKHkNrVIUYfDghMy_d1VUAd3QLIOw5tB4KAs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/user/get-profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "get-profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "get profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/get-profile",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "get-profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "272"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"110-/dPaZ8FqCd978604XHRgeNw5HLs\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 12:03:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": {\n    \"bio\": \"\",\n    \"avatar\": \"\",\n    \"_id\": \"6b05705c3d1fc2a189adbe62\",\n    \"name\": \"nour\",\n    \"email\": \"nour.mohamed.962004@gmail.com\",\n    \"password\": \"$2b$10$hNo2Onr259nnCHaXk6/RsuVhKYygO3YYachOM1C4HXnZFLT544eIm\",\n    \"isVarified\": true,\n    \"phone\": 1235543674,\n    \"age\": 22,\n    \"role\": 0,\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "get profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/get-profile",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "get-profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "394"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"18a-xb6mSaX7erje0Z642ImNvY7Pet0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 13:27:13 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": {\n    \"followers\": [],\n    \"_id\": \"6b05705c3d1fc2a189adbe62\",\n    \"name\": \"nona mohamed\",\n    \"email\": \"nour.mohamed.962004@gmail.com\",\n    \"password\": \"$2b$10$hNo2Onr259nnCHaXk6/RsuVhKYygO3YYachOM1C4HXnZFLT544eIm\",\n    \"isVarified\": true,\n    \"phone\": 1235543674,\n    \"age\": 22,\n    \"role\": 0,\n    \"__v\": 0,\n    \"avatar\": \"https://share.google/WyZOjiznkSSjl0PBm\",\n    \"bio\": \"iam backend devolber\",\n    \"following\": [\n      \"6b058ef6a752bd6adf59eccc\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "get profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/get-profile",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "get-profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "320"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"140-NG1HSsdBGrAmxGw9RRZ8j1vPHuU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 13:27:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": {\n    \"_id\": \"6b058ef6a752bd6adf59eccc\",\n    \"name\": \"sara\",\n    \"email\": \"saraMohamed@gmail.com\",\n    \"password\": \"$2b$10$yy1oTYnOGkiD3mEzzdLqkeYEBp7IX0faKrIINdQQ0Ic.eStfMdi7C\",\n    \"isVarified\": true,\n    \"phone\": 1235543674,\n    \"age\": 22,\n    \"role\": 0,\n    \"bio\": \"\",\n    \"avatar\": \"\",\n    \"followers\": [\n      \"6b05705c3d1fc2a189adbe62\"\n    ],\n    \"following\": [],\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "update profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU3MDVjM2QxZmMyYTE4OWFkYmU2MiIsImlhdCI6MTc5NTUyMjU3MywiZXhwIjoxNzk1NTI0MzczLCJhdWQiOiJ1c2VyIn0.51F3gv_jqxd_FL1SrG4UhnxsuVp4jpcRNyVS-_qRyO8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"nona mohamed\",\r\n    \"bio\":\"iam backend devolber\",\r\n    \"avatar\":\"https://share.google/WyZOjiznkSSjl0PBm\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/update-profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "update-profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "update profile",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"nona mohamed\",\r\n    \"bio\":\"iam backend devolber\",\r\n    \"avatar\":\"https://share.google/WyZOjiznkSSjl0PBm\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/user/update-profile",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "update-profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "362"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"16a-lT0/nN/kajVcOy2HRD095mAsog8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 12:29:09 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"profile updated successfully\",\n  \"data\": {\n    \"_id\": \"6b05705c3d1fc2a189adbe62\",\n    \"name\": \"nona mohamed\",\n    \"email\": \"nour.mohamed.962004@gmail.com\",\n    \"password\": \"$2b$10$hNo2Onr259nnCHaXk6/RsuVhKYygO3YYachOM1C4HXnZFLT544eIm\",\n    \"isVarified\": true,\n    \"phone\": 1235543674,\n    \"age\": 22,\n    \"role\": 0,\n    \"__v\": 0,\n    \"avatar\": \"https://share.google/WyZOjiznkSSjl0PBm\",\n    \"bio\": \"iam backend devolber\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "follow un follow",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU3MDVjM2QxZmMyYTE4OWFkYmU2MiIsImlhdCI6MTc5NTUyNjM0MiwiZXhwIjoxNzk1NTI4MTQyLCJhdWQiOiJ1c2VyIn0.09nip9DJKB0qpyPgQWEbz1YizTVKA2qyKfjEvWrGVPo",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/user/follow/6b058ef6a752bd6adf59ecc9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "follow",
+                "6b058ef6a752bd6adf59ecc9"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "follow un follow",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/follow/6b058ef6a752bd6adf59eccc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "follow",
+                    "6b058ef6a752bd6adf59eccc"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "97"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"61-d4wnWf2ATG9rLxJDeRRiwlb844U\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 13:27:01 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"followed successfully\",\n  \"data\": {\n    \"isFollowing\": true,\n    \"message\": \"followed successfully\"\n  }\n}"
+            },
+            {
+              "name": "follow un follow",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/follow/6b058ef6a752bd6adf59eccc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "follow",
+                    "6b058ef6a752bd6adf59eccc"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "102"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"66-+RsqytkoGU+jMiREA5g4cgoHN4g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 13:27:45 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"unfollowed successfully\",\n  \"data\": {\n    \"isFollowing\": false,\n    \"message\": \"unfollowed successfully\"\n  }\n}"
+            },
+            {
+              "name": "follow un follow",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/follow/6b058ef6a752bd6adf59ecc9",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "follow",
+                    "6b058ef6a752bd6adf59ecc9"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "418"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1a2-9vairqijHnVa1xEwtbxxgSFIxGc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 24 Nov 2026 13:28:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"target user not found\",\n  \"stack\": \"BadRequestException: target user not found\\n    at UserApllication.toggleFollow (C:\\\\Users\\\\hp\\\\OneDrive\\\\Desktop\\\\social midia app\\\\dist\\\\modules\\\\user\\\\user.service.js:54:19)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async C:\\\\Users\\\\hp\\\\OneDrive\\\\Desktop\\\\social midia app\\\\dist\\\\modules\\\\user\\\\user.controller.js:23:18\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU4ZWY2YTc1MmJkNmFkZjU5ZWNjYyIsImlhdCI6MTc5NTYxMDEwOCwiZXhwIjoxNzk1NjExOTA4LCJhdWQiOiJ1c2VyIn0.N66IBgFajr9o68tOtapWoH_6MtpI51DUNLadAzzJBXk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/user/search?q=n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "n"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "search",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/search?q=nour",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "nour"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "147"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"93-3V/UX17934zqzAJFiDkzhpyO6Sg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 12:39:49 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"users fetched successfully\",\n  \"data\": {\n    \"bio\": \"\",\n    \"avatar\": \"\",\n    \"followers\": [],\n    \"following\": [],\n    \"_id\": \"6b016fbafbaa0cc73a94771d\",\n    \"name\": \"nour\"\n  }\n}"
+            },
+            {
+              "name": "search",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/search?q=n",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "n"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "315"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"13b-L5sNuUrFR20gi8JZXgSkpuleb3o\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 13:00:53 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"users fetched successfully\",\n  \"data\": [\n    {\n      \"bio\": \"\",\n      \"avatar\": \"\",\n      \"followers\": [],\n      \"following\": [],\n      \"_id\": \"6b016fbafbaa0cc73a94771d\",\n      \"name\": \"nour\"\n    },\n    {\n      \"followers\": [],\n      \"_id\": \"6b05705c3d1fc2a189adbe62\",\n      \"name\": \"nona mohamed\",\n      \"avatar\": \"https://share.google/WyZOjiznkSSjl0PBm\",\n      \"bio\": \"iam backend devolber\",\n      \"following\": []\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "suggestions",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU4ZWY2YTc1MmJkNmFkZjU5ZWNjYyIsImlhdCI6MTc5NTYxMTI1NiwiZXhwIjoxNzk1NjEzMDU2LCJhdWQiOiJ1c2VyIn0.M-J6cCv9Zv7qiH695FcTtzkUI59BEvVKRS8XJPQf_ic",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/user/suggestions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "suggestions"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "suggestions",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/suggestions",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "suggestions"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "421"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1a5-AymM6kqKQtEPM7LLEyDEoGKWPEA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 13:00:04 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"suggestions fetched successfully\",\n  \"data\": [\n    {\n      \"bio\": \"\",\n      \"avatar\": \"\",\n      \"followers\": [],\n      \"following\": [],\n      \"_id\": \"6b016fbafbaa0cc73a94771d\",\n      \"name\": \"nour\"\n    },\n    {\n      \"bio\": \"\",\n      \"avatar\": \"\",\n      \"followers\": [],\n      \"following\": [],\n      \"_id\": \"6b0484867d095f1a77848fdf\",\n      \"name\": \"test\"\n    },\n    {\n      \"followers\": [],\n      \"_id\": \"6b05705c3d1fc2a189adbe62\",\n      \"name\": \"nona mohamed\",\n      \"avatar\": \"https://share.google/WyZOjiznkSSjl0PBm\",\n      \"bio\": \"iam backend devolber\",\n      \"following\": []\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "privacy",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU4ZWY2YTc1MmJkNmFkZjU5ZWNjYyIsImlhdCI6MTc5NTYxMjUxMCwiZXhwIjoxNzk1NjE0MzEwLCJhdWQiOiJ1c2VyIn0.Fw49a26-CPi0lm3JkksM1yi6TrzAOWMTDF6DfM-tYKI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/user/toggle-privacy",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "toggle-privacy"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "privacy",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/toggle-privacy",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "toggle-privacy"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "103"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"67-N0BZvciu7NeCzgtZdjx0MrFUMOY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 13:15:53 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"privacy toggled\",\n  \"data\": {\n    \"isPrivate\": false,\n    \"message\": \"account set to public successfully\"\n  }\n}"
+            },
+            {
+              "name": "privacy",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/user/toggle-privacy",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "user",
+                    "toggle-privacy"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "103"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"67-Y2vKOd4t70EmGc7IDoutLCYxFmw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 25 Nov 2026 13:18:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"privacy toggled\",\n  \"data\": {\n    \"isPrivate\": true,\n    \"message\": \"account set to private successfully\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

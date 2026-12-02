@@ -16,6 +16,7 @@ const env_service_1 = require("../../config/env.service");
 const google_auth_library_1 = require("google-auth-library");
 const user_enum_1 = require("../../common/enums/user.enum");
 const user_enum_2 = require("../../common/enums/user.enum");
+const cloude_service_1 = require("../../common/services/cloude.service");
 class AuthApplication {
     authRopository;
     constructor() {
@@ -37,7 +38,7 @@ class AuthApplication {
         let { accesstoken, refereshtoken } = await (0, token_service_1.gnerateToken)(existUser);
         return { message: "user login succssfully", accesstoken, refereshtoken };
     }
-    async sighUp(data) {
+    async sighUp(data, file) {
         let { name, email, password, phone, age } = data;
         let exeistUser = await this.authRopository.findOne({ filter: { email } });
         if (exeistUser) {
@@ -48,7 +49,11 @@ class AuthApplication {
             throw new error_exeption_1.BadRequestException("password not hashed");
         }
         let otp = Math.round(Math.random() * 1000000);
-        let addedUser = await this.authRopository.create({ name, email, password: hashPassword, phone, age });
+        let key;
+        if (file) {
+            key = await cloude_service_1.s3Service.uploadFile({ file: file });
+        }
+        let addedUser = await this.authRopository.create({ name, email, password: hashPassword, phone, age, avatar: key });
         await radis_service_1.redisConnection.set(`${addedUser._id}:OTP`, String(otp), 180);
         let { accesstoken } = await (0, token_service_1.gnerateToken)(addedUser);
         let html = `<h1>welcom</h1>

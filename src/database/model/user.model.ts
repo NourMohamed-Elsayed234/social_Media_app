@@ -41,7 +41,7 @@ export const UserSchema = new Schema<Iuser>({
 },
    avatar: {
    type: String,
-  default: "",
+  required: false,
 },
 followers: [
   {

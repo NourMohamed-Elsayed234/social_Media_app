@@ -8,11 +8,13 @@ import { successResponse } from "../../common/exeptions/success.exeption";
 import { auth } from "../../common/middleware/middleware.auth";
 import { IReqest } from "../../common/interFace/request.interface";
 import { JwtPayload } from "jsonwebtoken";
+import { upload } from "../../common/utils/multer";
+import { multerEnum } from "../../common/enums/multer.enum";
 const router:Router = Router()
 
 
-router.post("/sighUp",validation(sighUpSchema),async(req:Request,res:Response):Promise<any>=>{
-   let data = await authService.sighUp(req.body)
+router.post("/sighUp",upload({storagekey:multerEnum.DiskStorage}).single("image"),validation(sighUpSchema),async(req:Request,res:Response):Promise<any>=>{
+   let data = await authService.sighUp(req.body,req.file as Express.Multer.File)
      successResponse({res,message:"sighUP succssfully",data})
 
 })

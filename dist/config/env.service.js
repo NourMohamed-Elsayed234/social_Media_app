@@ -19,6 +19,10 @@ let email = process.env.EMIL;
 let appPassword = process.env.APP_BASSWORD;
 let redis_uri = process.env.REDIS_URI;
 let webClintId = process.env.WEB_CLIENT_ID;
+let AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID;
+let AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY;
+let AWS_REGION = process.env.AWS_REGION;
+let AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME;
 exports.env = {
     port,
     databaseUri,
@@ -31,5 +35,9 @@ exports.env = {
     email,
     appPassword,
     redis_uri,
-    webClintId
+    webClintId,
+    AWS_ACCESS_KEY_ID,
+    AWS_SECRET_ACCESS_KEY,
+    AWS_REGION,
+    AWS_BUCKET_NAME
 };

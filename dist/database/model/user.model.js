@@ -74,7 +74,7 @@ exports.UserSchema = new mongoose_1.Schema({
     },
     avatar: {
         type: String,
-        default: "",
+        required: false,
     },
     followers: [
         {

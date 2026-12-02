@@ -11,7 +11,7 @@ exports.sighUpSchema = {
         email: zod_1.default.string().email(),
         password: zod_1.default.string().min(10),
         confirmPassword: zod_1.default.string().min(6),
-        age: zod_1.default.number().min(12).max(50),
+        age: zod_1.default.number().min(12).max(50).optional(),
         phone: zod_1.default.string()
     }).superRefine((data, ctx) => {
         if (data.password != data.confirmPassword) {

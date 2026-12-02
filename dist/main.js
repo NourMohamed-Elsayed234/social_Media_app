@@ -6,6 +6,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const auth_controller_1 = __importDefault(require("./modules/auth/auth.controller"));
 const user_controller_1 = __importDefault(require("./modules/user/user.controller"));
+const post_controller_1 = __importDefault(require("./modules/post/post.controller"));
+const comment_controller_1 = __importDefault(require("./modules/comment/comment.controller"));
 const handlinngError_1 = require("./common/utils/handlinngError");
 const success_exeption_1 = require("./common/exeptions/success.exeption");
 const express_rate_limit_1 = require("express-rate-limit");
@@ -25,6 +27,8 @@ app.use((0, cors_1.default)({
 app.use(express_1.default.json());
 app.use("/auth", auth_controller_1.default);
 app.use("/user", user_controller_1.default);
+app.use("/post", post_controller_1.default);
+app.use("/comment", comment_controller_1.default);
 (0, connection_1.dataBaseConnection)();
 radis_service_1.redisConnection.connect();
 app.get("/", (req, res) => {

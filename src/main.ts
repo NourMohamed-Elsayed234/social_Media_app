@@ -2,6 +2,8 @@ import express, { NextFunction } from "express"
 import { Request,Response } from "express"
 import authRouter from "./modules/auth/auth.controller"
 import userRouter from "./modules/user/user.controller"
+import postRouter from "./modules/post/post.controller"
+import CommentRouter from "./modules/comment/comment.controller"
 import{globalErrorHandling} from "./common/utils/handlinngError"
 import {successResponse} from "./common/exeptions/success.exeption"
 import { rateLimit } from 'express-rate-limit'
@@ -25,6 +27,8 @@ app.use(cors({
 app.use(express.json())
 app.use("/auth",authRouter)
 app.use("/user",userRouter)
+app.use("/post",postRouter)
+app.use("/comment",CommentRouter)
 dataBaseConnection()
 redisConnection.connect()
 

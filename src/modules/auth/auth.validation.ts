@@ -8,7 +8,7 @@ export const sighUpSchema={
         email:z.string().email(),
         password:z.string().min(10),
         confirmPassword:z.string().min(6),
-        age:z.number().min(12).max(50)  ,
+        age:z.number().min(12).max(50).optional(),
         phone:z.string()
     }).superRefine((data,ctx)=>{
         if(data.password != data.confirmPassword){

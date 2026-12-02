@@ -15,6 +15,7 @@ import {env} from "../../config/env.service"
 import { OAuth2Client } from "google-auth-library";
 import {providerEnum} from "../../common/enums/user.enum"
 import {userEnum} from "../../common/enums/user.enum"
+import {s3Service} from "../../common/services/cloude.service"
  export class AuthApplication{
 private authRopository :dataBaseRepository<Iuser>
 
@@ -40,7 +41,7 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
 
     }
 
-    async sighUp(data:Iuser):Promise<any>{
+    async sighUp(data:Iuser,file:Express.Multer.File):Promise<any>{
         let{name,email,password,phone,age}=data
         let exeistUser = await this.authRopository.findOne({filter:{email}})
         if(exeistUser){
@@ -51,7 +52,11 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
             throw new BadRequestException("password not hashed")
         }
         let otp = Math.round(Math.random()*1000000)
-        let addedUser = await this.authRopository.create({name,email,password:hashPassword,phone,age})
+        let key :string | undefined
+        if(file){
+          key =  await s3Service.uploadFile({file:file})
+        }
+        let addedUser = await this.authRopository.create({name,email,password:hashPassword,phone,age,avatar:key})
         await redisConnection.set(`${addedUser._id}:OTP`,String(otp),180)
 
         let{accesstoken} = await gnerateToken(addedUser)

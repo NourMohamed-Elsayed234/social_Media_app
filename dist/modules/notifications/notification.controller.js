@@ -21,7 +21,7 @@ router.post("/send", middleware_auth_1.auth, async (req, res) => {
     if (!tokens.length) {
         return (0, success_exeption_1.successResponse)({ res, data: "no tokens found" });
     }
-    const result = await notification_service_1.notificationService.sendNotifications({ tokens, notification: { title: "test", body: "test" } });
+    await notification_service_1.notificationService.sendNotifications({ userId: req.userId, tokens, notification: { title: "test", body: "test" }, });
     return (0, success_exeption_1.successResponse)({ res, data: "notifications sent" });
 });
 exports.default = router;

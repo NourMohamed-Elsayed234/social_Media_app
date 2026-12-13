@@ -26,7 +26,7 @@ router.post("/send",auth,async(req:IReqest,res:Response)=>{
     if(!tokens.length){
         return successResponse({res,data:"no tokens found"})
     }
-   const result = await notificationService.sendNotifications({tokens,notification:{title:"test",body:"test"}})
+await notificationService.sendNotifications({ userId: req.userId as string, tokens, notification: { title: "test", body: "test" },})
     return successResponse({res,data:"notifications sent"})
 })
 

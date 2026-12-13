@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.notificationService = exports.NotificationService = void 0;
+const firebase_admin_1 = require("firebase-admin");
 const app_1 = require("firebase-admin/app");
 const app_2 = require("firebase-admin/app");
 const messaging_1 = require("firebase-admin/messaging");
@@ -25,8 +26,23 @@ class NotificationService {
     async getFCMs(userId) {
         return await radis_service_1.redisConnection.sMembers(this.key(userId));
     }
-    async sendNotifications({ tokens, notification }) {
-        return await Promise.allSettled(tokens.map(token => this.sendNotfication({ token, notification })));
+    async removeFCM(userId, FCMToken) {
+        return await radis_service_1.redisConnection.sRem(this.key(userId), FCMToken);
+    }
+    async sendNotifications({ userId, tokens, notification }) {
+        const results = await Promise.allSettled(tokens.map((token) => this.sendNotfication({ token, notification })));
+        await Promise.all(results.map(async (r, i) => {
+            if (r.status !== "rejected")
+                return;
+            const reason = r.reason;
+            if (!(reason instanceof firebase_admin_1.FirebaseError))
+                return;
+            if (reason.code === "messaging/registration-token-not-registered" ||
+                reason.code === "messaging/invalid-argument") {
+                await this.removeFCM(userId, tokens[i]);
+            }
+        }));
+        return results;
     }
 }
 exports.NotificationService = NotificationService;

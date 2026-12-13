@@ -12,7 +12,7 @@ const middleware_auth_1 = require("../../common/middleware/middleware.auth");
 const multer_1 = require("../../common/utils/multer");
 const multer_enum_1 = require("../../common/enums/multer.enum");
 const router = (0, express_1.Router)();
-router.post("/sighUp", (0, multer_1.upload)({ storagekey: multer_enum_1.multerEnum.DiskStorage }).single("image"), (0, validation_service_1.validation)(auth_validation_1.sighUpSchema), async (req, res) => {
+router.post("/sighUp", (0, multer_1.upload)({ storagekey: multer_enum_1.multerEnum.MemoryStorage }).single("image"), (0, validation_service_1.validation)(auth_validation_1.sighUpSchema), async (req, res) => {
     let data = await auth_service_1.default.sighUp(req.body, req.file);
     (0, success_exeption_1.successResponse)({ res, message: "sighUP succssfully", data });
 });

@@ -3773,6 +3773,301 @@
           ]
         }
       ]
+    },
+    {
+      "name": "notifications",
+      "item": [
+        {
+          "name": "send fcm token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU4ZWY2YTc1MmJkNmFkZjU5ZWNjYyIsImlhdCI6MTc5NzE4MDY0NCwiZXhwIjoxNzk3MTgyNDQ0LCJhdWQiOiJ1c2VyIn0.cPGak3VZZngBKuePceBSeBhVRty5tRUQJjnCkc_cdZA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"FCMToken\":\"cBUePwtJPHYYD7xzeejRfW:APA91bE8XcvKo33YEtsIF7khef41do739JycNb57SGQlAQnOVVF3maheOjw8S8zfOAcNceZ_IXuWQPFbeJnjm1P8olLReQb6qtPdfokLXOit0BbDIIOno0E\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/notification/token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "notification",
+                "token"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "send fcm token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"FCMToken\":\"cBUePwtJPHYYD7xzeejRfW:APA91bE8XcvKo33YEtsIF7khef41do739JycNb57SGQlAQnOVVF3maheOjw8S8zfOAcNceZ_IXuWQPFbeJnjm1P8olLReQb6qtPdfokLXOit0BbDIIOno0E\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/notification/token",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "notification",
+                    "token"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "39"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"27-tO4axEInh8tChvlo+zTprOOCqrY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 16:50:57 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": \"token added\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "send notification",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDU4ZWY2YTc1MmJkNmFkZjU5ZWNjYyIsImlhdCI6MTc5NzE4MDY0NCwiZXhwIjoxNzk3MTgyNDQ0LCJhdWQiOiJ1c2VyIn0.cPGak3VZZngBKuePceBSeBhVRty5tRUQJjnCkc_cdZA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/notification/send",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "notification",
+                "send"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "send notification",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/notification/send",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "notification",
+                    "send"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-cGztfUHFA8cRQPBpABSt0hM0sd0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 16:59:48 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": \"notifications sent\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "send photo to backend",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/uploads/socialMedia/general/18941-Black Mercedes.jpg",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "uploads",
+            "socialMedia",
+            "general",
+            "18941-Black Mercedes.jpg"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "put user photo",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "file",
+          "file": {
+            "src": "/C:/Users/hp/Downloads/Black Mercedes.jpg"
+          }
+        },
+        "url": {
+          "raw": "https://c48test.s3.us-east-1.amazonaws.com/socialMedia/general/89603-undefined?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIASJCYBLNJNJ6MWBSI%2F20261207%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261207T224107Z&X-Amz-Expires=120&X-Amz-Signature=3ebda0662f61de39097c58d565ac844606a92e63cf2ffe52b4c91f5007520b7d&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject",
+          "protocol": "https",
+          "host": [
+            "c48test",
+            "s3",
+            "us-east-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "socialMedia",
+            "general",
+            "89603-undefined"
+          ],
+          "query": [
+            {
+              "key": "X-Amz-Algorithm",
+              "value": "AWS4-HMAC-SHA256"
+            },
+            {
+              "key": "X-Amz-Content-Sha256",
+              "value": "UNSIGNED-PAYLOAD"
+            },
+            {
+              "key": "X-Amz-Credential",
+              "value": "AKIASJCYBLNJNJ6MWBSI%2F20261207%2Fus-east-1%2Fs3%2Faws4_request"
+            },
+            {
+              "key": "X-Amz-Date",
+              "value": "20261207T224107Z"
+            },
+            {
+              "key": "X-Amz-Expires",
+              "value": "120"
+            },
+            {
+              "key": "X-Amz-Signature",
+              "value": "3ebda0662f61de39097c58d565ac844606a92e63cf2ffe52b4c91f5007520b7d"
+            },
+            {
+              "key": "X-Amz-SignedHeaders",
+              "value": "host"
+            },
+            {
+              "key": "x-amz-checksum-crc32",
+              "value": "AAAAAA%3D%3D"
+            },
+            {
+              "key": "x-amz-sdk-checksum-algorithm",
+              "value": "CRC32"
+            },
+            {
+              "key": "x-id",
+              "value": "PutObject"
+            }
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }

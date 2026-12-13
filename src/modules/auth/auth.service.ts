@@ -54,7 +54,7 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
         let otp = Math.round(Math.random()*1000000)
         let key :string | undefined
         if(file){
-          key =  await s3Service.uploadFile({file:file})
+          key =  await s3Service.createPreSignedUrl({originalname:file.originalname})
         }
         let addedUser = await this.authRopository.create({name,email,password:hashPassword,phone,age,avatar:key})
         await redisConnection.set(`${addedUser._id}:OTP`,String(otp),180)
@@ -190,3 +190,5 @@ async sighUpandLoginWithGoogle(idToken: string) {
 let authService = new AuthApplication()
 export default authService
 const client = new OAuth2Client(process.env.WEB_CLIENT_ID)
+
+

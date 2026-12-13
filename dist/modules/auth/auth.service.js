@@ -51,7 +51,7 @@ class AuthApplication {
         let otp = Math.round(Math.random() * 1000000);
         let key;
         if (file) {
-            key = await cloude_service_1.s3Service.uploadFile({ file: file });
+            key = await cloude_service_1.s3Service.createPreSignedUrl({ originalname: file.originalname });
         }
         let addedUser = await this.authRopository.create({ name, email, password: hashPassword, phone, age, avatar: key });
         await radis_service_1.redisConnection.set(`${addedUser._id}:OTP`, String(otp), 180);

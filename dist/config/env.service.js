@@ -23,6 +23,7 @@ let AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID;
 let AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY;
 let AWS_REGION = process.env.AWS_REGION;
 let AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME;
+let FIREBASE_SERVICE_ACCOUNT = process.env.FIREBASE_SERVICE_ACCOUNT;
 exports.env = {
     port,
     databaseUri,
@@ -39,5 +40,6 @@ exports.env = {
     AWS_ACCESS_KEY_ID,
     AWS_SECRET_ACCESS_KEY,
     AWS_REGION,
-    AWS_BUCKET_NAME
+    AWS_BUCKET_NAME,
+    FIREBASE_SERVICE_ACCOUNT
 };

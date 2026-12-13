@@ -20,6 +20,7 @@ let AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID as string
 let AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY as string
 let AWS_REGION = process.env.AWS_REGION as string
 let AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME as string
+let FIREBASE_SERVICE_ACCOUNT = process.env.FIREBASE_SERVICE_ACCOUNT as string
 export const env = {
     port , 
     databaseUri,
@@ -36,5 +37,6 @@ export const env = {
    AWS_ACCESS_KEY_ID,
    AWS_SECRET_ACCESS_KEY,
    AWS_REGION,
-   AWS_BUCKET_NAME
+   AWS_BUCKET_NAME,
+   FIREBASE_SERVICE_ACCOUNT
 }

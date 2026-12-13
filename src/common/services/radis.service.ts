@@ -42,6 +42,20 @@ export class RadisService {
      expire (key:string,seconds: number){
      return this.client.expire(key,seconds)
 }
+async sAdd(key: string, value: string) {
+    return await this.client.sAdd(key, value);
+}
 
+async sRem(key: string, value: string) {
+    return await this.client.sRem(key, value);
+}
+
+async sMembers(key: string) {
+    return await this.client.sMembers(key);
+}
+
+async sCard(key: string) {
+    return await this.client.sCard(key);
+}
 }
  export const redisConnection = new RadisService()

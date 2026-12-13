@@ -13,7 +13,7 @@ import { multerEnum } from "../../common/enums/multer.enum";
 const router:Router = Router()
 
 
-router.post("/sighUp",upload({storagekey:multerEnum.DiskStorage}).single("image"),validation(sighUpSchema),async(req:Request,res:Response):Promise<any>=>{
+router.post("/sighUp",upload({storagekey:multerEnum.MemoryStorage}).single("image"),validation(sighUpSchema),async(req:Request,res:Response):Promise<any>=>{
    let data = await authService.sighUp(req.body,req.file as Express.Multer.File)
      successResponse({res,message:"sighUP succssfully",data})
 

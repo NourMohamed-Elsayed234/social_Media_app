@@ -7,6 +7,7 @@ exports.commentSchema = void 0;
 const zod_1 = __importDefault(require("zod"));
 exports.commentSchema = {
     body: zod_1.default.object({
-        comment: zod_1.default.string().min(2).max(50),
+        content: zod_1.default.string().min(2).max(500),
+        parentCommentId: zod_1.default.string().optional()
     }).strict()
 };

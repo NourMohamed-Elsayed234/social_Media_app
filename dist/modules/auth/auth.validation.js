@@ -27,5 +27,6 @@ exports.loginSchema = {
     body: zod_1.default.object({
         email: zod_1.default.string().email(),
         password: zod_1.default.string().min(10),
+        FCM: zod_1.default.string().optional()
     })
 };

@@ -26,6 +26,7 @@ export const loginSchema={
     body:z.object({    
         email:z.string().email(),
         password:z.string().min(10),
+        FCM:z.string().optional()
         
     })
         }

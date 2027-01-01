@@ -3,8 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.postService = exports.postApplication = void 0;
 const dataBaseRepository_1 = require("../../database/Repository/dataBaseRepository");
 const post_model_1 = require("../../database/model/post.model");
-const mongoose_1 = require("mongoose");
 const error_exeption_1 = require("../../common/exeptions/error.exeption");
+const mongoose_1 = require("mongoose");
+const error_exeption_2 = require("../../common/exeptions/error.exeption");
 class postApplication {
     postReposatory;
     constructor() {
@@ -22,7 +23,7 @@ class postApplication {
     async getpostById(id) {
         const post = await this.postReposatory.findOne({ filter: { _id: id } });
         if (!post) {
-            throw new error_exeption_1.NotFoundException("post not found");
+            throw new error_exeption_2.NotFoundException("post not found");
         }
         return post;
     }
@@ -30,10 +31,10 @@ class postApplication {
         const { title, content } = data;
         const post = await this.postReposatory.findOne({ filter: { _id: new mongoose_1.Types.ObjectId(id) } });
         if (!post) {
-            throw new error_exeption_1.NotFoundException("post not found");
+            throw new error_exeption_2.NotFoundException("post not found");
         }
         if (post.userId.toString() !== userId) {
-            throw new error_exeption_1.ForbiddenException("you are not the owner of this post");
+            throw new error_exeption_2.ForbiddenException("you are not the owner of this post");
         }
         const updateData = {};
         if (title)
@@ -43,28 +44,43 @@ class postApplication {
         if (file)
             updateData.image = file.path;
         const updatedPost = await this.postReposatory.update({
-            filter: { _id: id },
+            filter: { _id: id, isDeleted: { $ne: true } },
             update: updateData,
         });
         if (!updatedPost)
-            throw new error_exeption_1.NotFoundException("post not found");
+            throw new error_exeption_2.NotFoundException("post not found");
         return updatedPost;
     }
     async deletePost(id, userId) {
         const post = await this.postReposatory.findOne({ filter: { _id: new mongoose_1.Types.ObjectId(id) } });
         if (!post) {
-            throw new error_exeption_1.NotFoundException("post not found");
+            throw new error_exeption_2.NotFoundException("post not found");
         }
         if (post.userId.toString() !== userId) {
-            throw new error_exeption_1.ForbiddenException("you are not the owner of this post");
+            throw new error_exeption_2.ForbiddenException("you are not the owner of this post");
         }
-        const deletedPost = await this.postReposatory.delete({
+        const deletedPost = await this.postReposatory.update({
             filter: { _id: id },
+            update: { isDeleted: true, deletedAt: new Date() },
         });
         if (!deletedPost) {
-            throw new error_exeption_1.NotFoundException("somthing went wrong");
+            throw new error_exeption_2.NotFoundException("somthing went wrong");
         }
         return deletedPost;
+    }
+    async getOnePost(postId) {
+        let postData = await this.postReposatory.findById({ id: postId });
+        if (!postData) {
+            throw new error_exeption_1.BadRequestException("post not found");
+        }
+        return postData;
+    }
+    async createPostGql(data) {
+        let createPost = await this.postReposatory.create(data);
+        if (!createPost) {
+            throw new error_exeption_1.BadRequestException("somthing went wrong");
+        }
+        return "post created succssfully";
     }
 }
 exports.postApplication = postApplication;

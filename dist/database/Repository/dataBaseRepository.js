@@ -45,6 +45,9 @@ class dataBaseRepository {
     update({ filter, update, options = { new: true, runValidators: true } }) {
         return this.model.findOneAndUpdate(filter, update, options);
     }
+    async updateMany({ filter, update, options, }) {
+        return await this.model.updateMany(filter, update, options).exec();
+    }
     delete({ filter, }) {
         return this.model.findOneAndDelete(filter);
     }

@@ -27,13 +27,20 @@ router.patch("/update-comment/:commentId",auth,async(req:IReqest,res:Response,ne
     successResponse({res,message:"comment updated successfully",data})
 })
 router.delete("/delete-comment/:commentId",auth,async(req:IReqest,res:Response,next:NextFunction)=>{
-    let data = await commentService.deleteComment(req.params.commentId as string,req.userId as string)
-    successResponse({res,message:"comment deleted successfully",data})
+    let {deletedComment,isReply}= await commentService.deleteComment(req.params.commentId as string,req.userId as string)
+    const message = isReply?"reply deleted successfully" : "comment deleted successfully"
+    successResponse({res,message:message,data:deletedComment})
 })
 
 
-
-
+router.post("/create-reply/:commentId",auth,async(req:IReqest, res: Response, next: NextFunction) => {
+  let data = await commentService.createReplay(req.params.commentId as string, req.userId as string, req.body)
+  successResponse({res,message:"done",data})
+})
+router.get("/get-replyes-comment/:commentId",auth,async(req:IReqest, res: Response, next: NextFunction)=>{
+    let data = await commentService.getReplyComment(req.params.commentId as string)
+    successResponse({res,message:"done",data})
+})
 
 
 

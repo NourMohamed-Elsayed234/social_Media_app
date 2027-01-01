@@ -38,4 +38,8 @@ router.patch("/toggle-privacy", middleware_auth_1.auth, async (req, res, next) =
     const data = await user_service_1.default.togglePrivacy(currentUserId);
     (0, success_exeption_1.successResponse)({ res, message: "privacy toggled", data });
 });
+router.delete("/delete-account", middleware_auth_1.auth, async (req, res, next) => {
+    let data = await user_service_1.default.deleteAccount(req.userId);
+    (0, success_exeption_1.successResponse)({ res, message: "account deleted successfully", data });
+});
 exports.default = router;

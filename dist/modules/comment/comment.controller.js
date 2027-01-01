@@ -22,7 +22,16 @@ router.patch("/update-comment/:commentId", middleware_auth_1.auth, async (req, r
     (0, success_exeption_1.successResponse)({ res, message: "comment updated successfully", data });
 });
 router.delete("/delete-comment/:commentId", middleware_auth_1.auth, async (req, res, next) => {
-    let data = await comment_service_1.commentService.deleteComment(req.params.commentId, req.userId);
-    (0, success_exeption_1.successResponse)({ res, message: "comment deleted successfully", data });
+    let { deletedComment, isReply } = await comment_service_1.commentService.deleteComment(req.params.commentId, req.userId);
+    const message = isReply ? "reply deleted successfully" : "comment deleted successfully";
+    (0, success_exeption_1.successResponse)({ res, message: message, data: deletedComment });
+});
+router.post("/create-reply/:commentId", middleware_auth_1.auth, async (req, res, next) => {
+    let data = await comment_service_1.commentService.createReplay(req.params.commentId, req.userId, req.body);
+    (0, success_exeption_1.successResponse)({ res, message: "done", data });
+});
+router.get("/get-replyes-comment/:commentId", middleware_auth_1.auth, async (req, res, next) => {
+    let data = await comment_service_1.commentService.getReplyComment(req.params.commentId);
+    (0, success_exeption_1.successResponse)({ res, message: "done", data });
 });
 exports.default = router;

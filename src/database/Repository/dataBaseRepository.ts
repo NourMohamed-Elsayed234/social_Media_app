@@ -1,4 +1,4 @@
-import { QueryOptions } from "mongoose";
+import { ClientSession, MongooseUpdateQueryOptions, QueryOptions, UpdateWriteOpResult } from "mongoose";
 import { HydratedDocument, Model, PopulateOption, PopulateOptions, QueryFilter, UpdateQuery } from "mongoose";
 
 
@@ -87,6 +87,20 @@ export class dataBaseRepository<TRow>{
     }):Promise<HydratedDocument<TRow> |null>{
         return  this.model.findOneAndUpdate(filter,update,options)    
     }
+
+  async updateMany({
+  filter,
+  update,
+  options,
+}: {
+  filter: QueryFilter<TRow>;
+  update: UpdateQuery<TRow>;
+  options?: MongooseUpdateQueryOptions<TRow> & { session?: ClientSession };
+}): Promise<UpdateWriteOpResult> {
+  return await this.model.updateMany(filter, update, options).exec();
+}
+
+
 
 delete({
   filter,

@@ -98,6 +98,23 @@ exports.UserSchema = new mongoose_1.Schema({
         type: String,
         enum: user_enum_2.providerEnum,
         default: user_enum_2.providerEnum.System
+    },
+    isDeleted: {
+        type: Boolean,
+        default: false
+    },
+    deletedAt: {
+        type: Date,
+        default: null
     }
+});
+exports.UserSchema.pre(/^find/, function () {
+    const query = this;
+    const filter = query.getFilter();
+    if (filter.includeDeleted === true) {
+        delete filter.includeDeleted;
+        return;
+    }
+    query.where({ isDeleted: { $ne: true } });
 });
 exports.UserModel = mongoose_1.default.model("user", exports.UserSchema);

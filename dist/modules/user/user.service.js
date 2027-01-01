@@ -138,6 +138,17 @@ class UserApllication {
                 : "account set to public successfully",
         };
     }
+    async deleteAccount(userId) {
+        const user = await this.userReposatory.findOne({ filter: { _id: userId, isDeleted: { $ne: true } } });
+        if (!user) {
+            throw new error_exeption_1.NotFoundException("user not found");
+        }
+        const deletedUser = await this.userReposatory.update({ filter: { _id: userId }, update: { isDeleted: true, deletedAt: new Date() } });
+        if (!deletedUser) {
+            throw new error_exeption_1.NotFoundException("somthing went wrong");
+        }
+        return deletedUser;
+    }
 }
 exports.UserApllication = UserApllication;
 let userService = new UserApllication();

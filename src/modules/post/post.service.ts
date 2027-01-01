@@ -17,7 +17,6 @@ export class postApplication {
        let createPost = await this.postReposatory.create({title,content,image:image,userId:new Types.ObjectId(userId)})
          return createPost  
     } 
-
     async getAllPosts(userId:string):Promise<IPost[]>{
        return await this.postReposatory.findAll({filter:{userId:new Types.ObjectId(userId)}})
         
@@ -44,7 +43,7 @@ export class postApplication {
            if (file) updateData.image = file.path
 
     const updatedPost = await this.postReposatory.update({
-        filter: { _id: id },
+        filter: { _id: id ,isDeleted:{$ne:true}},
         update: updateData,
     })
     if (!updatedPost) throw new NotFoundException("post not found");
@@ -59,14 +58,29 @@ export class postApplication {
         throw new ForbiddenException("you are not the owner of this post");
     }
           
-    const deletedPost = await this.postReposatory.delete({
-        filter: { _id: id },
-        
-    })
+    const deletedPost = await this.postReposatory.update({
+     filter: { _id: id },
+    update: { isDeleted: true, deletedAt: new Date() },
+  })
     if (!deletedPost){
      throw new NotFoundException("somthing went wrong");
     } 
     return deletedPost
 }
+ async getOnePost(postId:string){
+    let postData = await this.postReposatory.findById({ id: postId })
+    if(!postData){
+        throw new BadRequestException("post not found")
+    }
+    return postData
+ }
+ async createPostGql(data:any){
+    let createPost = await this.postReposatory.create(data)
+    if(!createPost){
+        throw new BadRequestException("somthing went wrong")
+    }
+    return "post created succssfully"
+ }
+
 }
 export const postService = new postApplication()

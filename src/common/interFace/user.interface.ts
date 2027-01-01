@@ -7,6 +7,7 @@ export interface Iuser{
     name:string,
     email:string,
     password?:string |undefined,
+    FCM?:string | undefined,
     isVarified?:boolean | undefined,
     phone?:number |undefined,
     age?:number|undefined,
@@ -17,5 +18,7 @@ export interface Iuser{
     following?: Types.ObjectId[] |undefined;
     isPrivate?:boolean|undefined,
     provider?:providerEnum | undefined,
+    isDeleted?: boolean | undefined
+    deletedAt?: Date | null
     
 }

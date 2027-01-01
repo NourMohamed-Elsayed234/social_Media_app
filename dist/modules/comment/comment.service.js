@@ -48,7 +48,7 @@ class commentApplication {
         if (comment.userId.toString() !== userId) {
             throw new error_exeption_1.BadRequestException("you are not the owner of this comment");
         }
-        const updateComment = await this.commentReposatory.update({ filter: { _id: commentId }, update: data });
+        const updateComment = await this.commentReposatory.update({ filter: { _id: commentId, isDeleted: { $ne: true } }, update: data });
         if (!updateComment) {
             throw new error_exeption_1.NotFoundException("somthing went wrong");
         }
@@ -62,11 +62,37 @@ class commentApplication {
         if (comment.userId.toString() !== userId) {
             throw new error_exeption_1.BadRequestException("you are not the owner of this comment");
         }
-        const deletedComment = await this.commentReposatory.delete({ filter: { _id: commentId } });
+        const deletedComment = await this.commentReposatory.update({
+            filter: { _id: commentId },
+            update: { isDeleted: true, deletedAt: new Date() },
+        });
         if (!deletedComment) {
             throw new error_exeption_1.NotFoundException("somthing went wrong");
         }
-        return deletedComment;
+        const isReply = Boolean(comment.parentCommentId);
+        if (isReply) {
+            await this.commentReposatory.update({ filter: { _id: comment.parentCommentId }, update: { $inc: { repliesCount: -1 } } });
+        }
+        return { deletedComment, isReply };
+    }
+    async createReplay(parentCommentId, userId, data) {
+        const parentComment = await this.commentReposatory.findOne({ filter: { _id: parentCommentId } });
+        if (!parentComment) {
+            throw new error_exeption_1.NotFoundException("parent comment not found");
+        }
+        const reply = await this.commentReposatory.create({
+            content: data.content,
+            postId: parentComment.postId,
+            userId: new mongoose_1.Types.ObjectId(userId),
+            parentCommentId: new mongoose_1.Types.ObjectId(parentCommentId)
+        });
+        await this.commentReposatory.update({ filter: { _id: parentCommentId }, update: { $inc: { repliesCount: 1 } } });
+        return reply;
+    }
+    async getReplyComment(commentId) {
+        return await this.commentReposatory.findAll({ filter: {
+                parentCommentId: new mongoose_1.Types.ObjectId(commentId)
+            } });
     }
 }
 exports.commentApplication = commentApplication;

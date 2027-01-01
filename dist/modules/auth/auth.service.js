@@ -17,16 +17,22 @@ const google_auth_library_1 = require("google-auth-library");
 const user_enum_1 = require("../../common/enums/user.enum");
 const user_enum_2 = require("../../common/enums/user.enum");
 const cloude_service_1 = require("../../common/services/cloude.service");
+const notification_service_1 = require("../notifications/notification.service");
 class AuthApplication {
     authRopository;
+    notificationService;
     constructor() {
         this.authRopository = new dataBaseRepository_1.dataBaseRepository(user_model_1.UserModel);
+        this.notificationService = notification_service_1.notificationService;
     }
     async login(data) {
-        let { email, password } = data;
-        let existUser = await this.authRopository.findOne({ filter: { email } });
+        let { email, password, FCM } = data;
+        let existUser = await this.authRopository.findOne({ filter: { email, includeDeleted: true } });
         if (!existUser) {
             throw new error_exeption_1.NotFoundException("user not found");
+        }
+        if (existUser.isDeleted) {
+            throw new error_exeption_1.BadRequestException("this account has been deleted");
         }
         if (!existUser.isVarified) {
             throw new error_exeption_1.BadRequestException("user not varified ,cheack your email for OTP");
@@ -35,12 +41,30 @@ class AuthApplication {
         if (!matchPassword) {
             throw new error_exeption_1.NotFoundException("password not match");
         }
+        const userId = String(existUser._id);
+        if (FCM) {
+            await this.notificationService.addFCM(userId, FCM);
+        }
+        const tokens = await this.notificationService.getFCMs(userId);
+        if (tokens.length > 0) {
+            await this.notificationService.sendNotifications({
+                userId,
+                tokens,
+                notification: {
+                    title: "login session",
+                    body: "new login",
+                },
+            });
+        }
         let { accesstoken, refereshtoken } = await (0, token_service_1.gnerateToken)(existUser);
         return { message: "user login succssfully", accesstoken, refereshtoken };
     }
     async sighUp(data, file) {
         let { name, email, password, phone, age } = data;
-        let exeistUser = await this.authRopository.findOne({ filter: { email } });
+        let exeistUser = await this.authRopository.findOne({ filter: { email, includeDeleted: true } });
+        if (exeistUser?.isDeleted) {
+            throw new error_exeption_1.ConflictException("account id deleted,please restore it or contact support");
+        }
         if (exeistUser) {
             throw new error_exeption_1.ConflictException("email allready exiest");
         }

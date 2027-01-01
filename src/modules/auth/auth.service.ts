@@ -16,17 +16,24 @@ import { OAuth2Client } from "google-auth-library";
 import {providerEnum} from "../../common/enums/user.enum"
 import {userEnum} from "../../common/enums/user.enum"
 import {s3Service} from "../../common/services/cloude.service"
+import { notificationService, NotificationService } from "../notifications/notification.service"
  export class AuthApplication{
 private authRopository :dataBaseRepository<Iuser>
+private notificationService: NotificationService
 
 constructor(){
 this.authRopository = new dataBaseRepository<Iuser>(UserModel)
+this.notificationService = notificationService
+
 }
     async login(data:Iuser):Promise<{message:string,accesstoken:string,refereshtoken:string}>{
-    let {email ,password} = data
-    let existUser= await this.authRopository.findOne({filter:{email}})
+    let {email ,password,FCM} = data
+    let existUser= await this.authRopository.findOne({filter:{email,includeDeleted: true}})
     if(!existUser){
         throw new NotFoundException("user not found")
+    }
+    if(existUser.isDeleted){
+      throw new BadRequestException("this account has been deleted")
     }
     if(!existUser.isVarified){
         throw new BadRequestException("user not varified ,cheack your email for OTP")
@@ -35,15 +42,33 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
     if(!matchPassword){
         throw new NotFoundException("password not match")
     }
+    const userId = String(existUser._id)
+     if(FCM){
+      await this.notificationService.addFCM(userId,FCM)
+    }
+    const tokens = await this.notificationService.getFCMs(userId)
+   if (tokens.length > 0) {
+  await this.notificationService.sendNotifications({
+    userId,
+    tokens,
+    notification: {
+      title: "login session",
+      body: "new login",
+    },
+  })
+}
+   
     let{accesstoken,refereshtoken} = await gnerateToken(existUser)
 
     return {message:"user login succssfully",accesstoken,refereshtoken}
 
     }
-
     async sighUp(data:Iuser,file:Express.Multer.File):Promise<any>{
         let{name,email,password,phone,age}=data
-        let exeistUser = await this.authRopository.findOne({filter:{email}})
+        let exeistUser = await this.authRopository.findOne({filter:{email,includeDeleted: true}})
+        if(exeistUser?.isDeleted){
+          throw new ConflictException("account id deleted,please restore it or contact support")
+        }
         if(exeistUser){
             throw new ConflictException("email allready exiest")
         }
@@ -69,7 +94,6 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
         }
          return addedUser
     } 
-
     async  getUserById(id:string):Promise<any>{
         let getUser = await this.authRopository.findOne({filter:{_id: id}})
         if(!getUser){
@@ -136,7 +160,6 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
          return {message:"Password reset successfully"}
 
     }
-
     async verifyGoogleAccount(idToken: string) {
   const ticket = await client.verifyIdToken({
     idToken,
@@ -151,9 +174,8 @@ this.authRopository = new dataBaseRepository<Iuser>(UserModel)
     throw new BadRequestException("email is not verified");
   }
   return payload;
-}
-
-async sighUpandLoginWithGoogle(idToken: string) {
+    }
+ async sighUpandLoginWithGoogle(idToken: string) {
  const {name,email,picture,email_verified} = await this.verifyGoogleAccount(idToken)
  if(!email){
     throw new BadRequestException("email not found")
@@ -183,9 +205,9 @@ async sighUpandLoginWithGoogle(idToken: string) {
   }
    let token = gnerateToken(newUser);
    return { message: "Account created and logged in successfully",accesstoken:token,refereshtoken:token }
- }
+    }
 
-   }
+ }
 
 let authService = new AuthApplication()
 export default authService

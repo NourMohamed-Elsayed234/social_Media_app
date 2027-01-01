@@ -1,4 +1,4 @@
-import { BadRequestException } from "../../common/exeptions/error.exeption";
+import { BadRequestException, NotFoundException } from "../../common/exeptions/error.exeption";
 import { Iuser } from "../../common/interFace/user.interface";
 import { UserModel } from "../../database/model/user.model";
 import { dataBaseRepository } from "../../database/Repository/dataBaseRepository";
@@ -20,7 +20,6 @@ async getProfile(userId:string){
   }
   return user
 }
-
 async updateProfile(userId:string,payload:{ name?: string; bio?: string; avatar?: string }){
     const existUser = await this.userReposatory.findOne({filter:{_id:userId}})
     if (!existUser) {
@@ -42,7 +41,6 @@ async updateProfile(userId:string,payload:{ name?: string; bio?: string; avatar?
   return updataUser
 
 }
-
 async toggleFollow(currentUserId: string, targetUserId: string | string[] | undefined){
   if (!targetUserId) {
     throw new BadRequestException("targetId is required");
@@ -88,9 +86,7 @@ await this.userReposatory.update({
 })
 return { isFollowing: true, message: "followed successfully" }  
 }
-
 }
-
 async sarchUsers(currentUserId:string,rowQuery:unknown){
   const query = typeof rowQuery === "string" ? rowQuery.trim() : ""
   if(!query){
@@ -147,9 +143,20 @@ async getSuggestions(currentUserId: string) {
       ? "account set to private successfully"
       : "account set to public successfully",
   }
-} 
-
 }
+async deleteAccount(userId:string) {
+  const user = await this.userReposatory.findOne({filter:{_id:userId,isDeleted:{ $ne: true }}})
+  if(!user){
+  throw new NotFoundException("user not found")
+}
+  const deletedUser = await this.userReposatory.update({filter:{_id:userId},update:{isDeleted:true,deletedAt: new Date()}})
+  if(!deletedUser){
+    throw new NotFoundException("somthing went wrong")
+  }
+  return deletedUser
+}
+}
+
 
 let userService = new UserApllication()
 export default userService

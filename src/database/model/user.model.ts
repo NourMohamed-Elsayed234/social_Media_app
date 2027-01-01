@@ -65,7 +65,26 @@ provider:{
   type:String,
   enum:providerEnum,
   default:providerEnum.System
-}
+},
+isDeleted: {
+   type: Boolean,
+    default: false
+   },
+deletedAt: {
+   type: Date,
+    default: null
+ }
 
+})
+UserSchema.pre(/^find/, function () {
+  const query = this as mongoose.Query<unknown, unknown>;
+  const filter = query.getFilter() as Record<string, unknown>;
+
+  if (filter.includeDeleted === true) {
+    delete filter.includeDeleted;
+    return;
+  }
+
+  query.where({ isDeleted: { $ne: true } });
 })
 export const UserModel = mongoose.model<Iuser>("user",UserSchema)
